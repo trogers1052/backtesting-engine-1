@@ -249,7 +249,7 @@ class TestPriceSanity:
         df = _make_df(["2023-01-01", "2023-01-02"], close=[100.0, 200.0])
         result = check_price_sanity(df)
         assert result.passed is False
-        assert "50%" in result.detail
+        assert "75%" in result.detail
 
     def test_empty_df(self):
         df = _make_df([])

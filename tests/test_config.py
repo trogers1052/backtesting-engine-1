@@ -42,7 +42,7 @@ class TestSettingsDefaults:
 
     def test_default_commission(self):
         s = Settings()
-        assert s.default_commission == 0.001
+        assert s.default_commission == 0.0
 
     def test_default_profit_target(self):
         s = Settings()

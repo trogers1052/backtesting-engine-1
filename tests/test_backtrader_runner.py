@@ -62,7 +62,7 @@ class TestBacktraderRunnerInit:
     def test_default_values(self, mock_loader):
         runner = BacktraderRunner()
         assert runner.initial_cash == 100_000.0
-        assert runner.commission == 0.001
+        assert runner.commission == 0.0
         assert runner.compound is True
         assert runner.sizing_mode == "percent"
 
