@@ -246,3 +246,9 @@ docker run --network trading-network \
 - [ ] Add Monte Carlo simulation for risk estimation
 - [ ] Build equity curve visualization
 - [ ] Add compare mode for side-by-side strategy testing
+
+---
+
+## Built with Claude Code
+
+A large portion of this project — implementation, tests, and documentation — was written in pair-programming sessions with [Claude Code](https://claude.com/claude-code), Anthropic's agentic command-line tool.
