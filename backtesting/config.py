@@ -1,22 +1,28 @@
 """
 Backtesting Service Configuration
 
-Uses pydantic-settings for environment variable management.
+Subclasses ``trading_commons.config.BaseServiceSettings`` for shared
+pydantic-settings behaviour: Docker-secrets support (``/run/secrets/<name>``
+preferred over env via ``SECRET_FIELDS``) and the env > YAML > defaults
+precedence helper. Service-specific fields (DB connections, backtest and
+indicator defaults) are added below.
 """
 
-from datetime import date
-from typing import List, Optional
+from typing import ClassVar, List, Optional
+
 from pydantic import Field
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from trading_commons.config import BaseServiceSettings
 
 
-class Settings(BaseSettings):
+class Settings(BaseServiceSettings):
     """Backtesting service configuration."""
 
-    model_config = SettingsConfigDict(
-        env_file=".env",
-        env_file_encoding="utf-8",
-        extra="ignore",
+    # Sensitive fields that may be supplied via Docker secrets (extends the
+    # base redis/telegram secrets with this service's DB passwords).
+    SECRET_FIELDS: ClassVar[tuple[str, ...]] = (
+        *BaseServiceSettings.SECRET_FIELDS,
+        "market_data_db_password",
+        "trading_db_password",
     )
 
     # Market Data Database (TimescaleDB)
